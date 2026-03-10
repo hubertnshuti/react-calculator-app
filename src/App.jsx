@@ -1,40 +1,38 @@
 import { useState } from "react"
 
 export default function App() {
+  const [text, setText] = useState("0")
+  const [a, setA] = useState(null)
+  const [op, setOp] = useState("")
 
-  const [text,setText] = useState("0")
-  const [a,setA] = useState(null)
-  const [op,setOp] = useState("")
+  const buttons = [
+    ["AC", "+/-", "%", "÷"],
+    ["7", "8", "9", "x"],
+    ["4", "5", "6", "-"],
+    ["1", "2", "3", "+"],
+    ["0", ".", "="]
+  ]
 
-  const calc = (x,y) => {
-    if(op === "+") return x + y
-    if(op === "-") return x - y
-    if(op === "x") return x * y
-    if(op === "÷") return x / y
+  const calc = (x, y) => {
+    if (op === "+") return x + y
+    if (op === "-") return x - y
+    if (op === "x") return x * y
+    if (op === "÷") return x / y
   }
 
   const press = (b) => {
-
-    if(!isNaN(b)){
-      if(text === "0") setText(b)
-      else setText(text + b)
-    }
-
-    else if(b === "AC"){
+    if (!isNaN(b)) {
+      setText(text === "0" ? b : text + b)
+    } else if (b === "AC") {
       setText("0")
       setA(null)
       setOp("")
-    }
-
-    else if(b === "="){
-      if(a !== null){
-        const r = calc(a, Number(text))
-        setText(String(r))
+    } else if (b === "=") {
+      if (a !== null) {
+        setText(String(calc(a, Number(text))))
         setA(null)
       }
-    }
-
-    else{
+    } else if (["+", "-", "x", "÷"].includes(b)) {
       setA(Number(text))
       setOp(b)
       setText("0")
@@ -42,44 +40,36 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex justify-center items-center">
-
-      <div className="bg-gray-300 w-[300px] p-2">
-
-        <div className="bg-gray-500 text-white text-5xl text-right p-3 mb-3">
+    <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="w-[420px] bg-zinc-700">
+        <div className="h-24 bg-gray-500 text-white text-6xl flex items-end justify-end px-4 pb-2">
           {text}
         </div>
 
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-4">
+          {buttons.flat().map((btn, i) => {
+            const topBtn = ["AC", "+/-", "%"].includes(btn)
+            const operatorBtn = ["÷", "x", "-", "+", "="].includes(btn)
+            const zeroBtn = btn === "0"
 
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("AC")}>AC</button>
-          <button className="p-4 bg-gray-200 border">+/-</button>
-          <button className="p-4 bg-gray-200 border">%</button>
-          <button className="p-4 bg-orange-400 text-white border" onClick={()=>press("÷")}>÷</button>
-
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("7")}>7</button>
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("8")}>8</button>
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("9")}>9</button>
-          <button className="p-4 bg-orange-400 text-white border" onClick={()=>press("x")}>x</button>
-
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("4")}>4</button>
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("5")}>5</button>
-
-          <button className="p-4 bg-orange-400 text-white border" onClick={()=>press("-")}>-</button>
-
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("1")}>1</button>
-          <button className="p-4 bg-gray-200 border" onClick={()=>press("2")}>2</button>
-
-          <button className="p-4 bg-orange-400 text-white border" onClick={()=>press("+")}>+</button>
-
-          <button className="p-4 bg-gray-200 border col-span-2" onClick={()=>press("0")}>0</button>
-
-          <button className="p-4 bg-orange-500 text-white border" onClick={()=>press("=")}>=</button>
-
+            return (
+              <button
+                key={i}
+                onClick={() => press(btn)}
+                className={`
+                  h-24 text-3xl border border-gray-500
+                  ${topBtn ? "bg-gray-200 text-black" : ""}
+                  ${operatorBtn ? "bg-orange-500 text-white" : ""}
+                  ${!topBtn && !operatorBtn ? "bg-gray-400 text-white" : ""}
+                  ${zeroBtn ? "col-span-2" : ""}
+                `}
+              >
+                {btn}
+              </button>
+            )
+          })}
         </div>
-
       </div>
-
     </div>
   )
 }
