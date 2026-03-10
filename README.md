@@ -1,16 +1,113 @@
-# React + Vite
+# React Calculator (Work in Progress)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple calculator built with **React** and **TailwindCSS**.  
+This project is mainly for practicing **React state management**, **event handling**, and **UI layout using Tailwind**.
 
-Currently, two official plugins are available:
+The calculator currently supports some basic functionality but is **still under development**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features Implemented
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Basic calculator layout
+- Number input
+- Basic operations:
+  - `+` Addition
+  - `-` Subtraction
+  - `x` Multiplication
+  - `÷` Division
+- `AC` button to clear the screen
+- `=` button to compute results
+- Built with **React Hooks (`useState`)**
+- Styled using **TailwindCSS**
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Current Limitations
+
+This project is **not finished yet**. Some parts are intentionally incomplete.
+
+Current limitations include:
+
+- Some buttons are still missing
+- `+/-` and `%` buttons are visible but **not functional**
+- Decimal numbers (`.`) are not implemented yet
+- Some numbers are missing from the keypad
+- UI spacing and structure still need improvement
+- No proper error handling (for example division by zero)
+
+---
+
+## Technologies Used
+
+- React
+- JavaScript (ES6)
+- TailwindCSS
+
+---
+
+## Project Structure
+
+```
+src/
+ ├── App.jsx
+ ├── main.jsx
+ └── index.css
+```
+
+Currently most of the logic is implemented inside **App.jsx**.  
+In future updates, the application may be split into smaller components.
+
+---
+
+## How to Run the Project
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yourusername/react-calculator.git
+```
+
+Go into the project folder:
+
+```bash
+cd react-calculator
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown in the terminal.
+
+---
+
+## Planned Improvements
+
+Some planned improvements include:
+
+- Implement remaining calculator buttons
+- Add decimal (`.`) support
+- Improve UI layout and responsiveness
+- Refactor logic into multiple React components
+- Add better styling
+- Handle edge cases
+
+---
+
+## Learning Goal
+
+This project was created as a **learning exercise** to better understand:
+
+- React state handling
+- Event handling in React
+- UI building with TailwindCSS
+- Structuring small React applications
